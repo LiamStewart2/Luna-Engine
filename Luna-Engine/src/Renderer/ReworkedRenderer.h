@@ -20,6 +20,11 @@ namespace Luna
 		static void EndFrame(SceneManager* sceneManager, IFramebuffer* framebuffer);
 
 		static void Render(SceneManager* sceneManager, IFramebuffer* framebuffer, ObjectTransformPairing<Camera>* camera = nullptr);
+	
+		static std::shared_ptr<IRendererAPI> GetRendererAPI()
+		{
+			return s_RendererAPI;
+		}
 	private:
 		static void RenderSkybox(SceneManager* sceneManager, IFramebuffer* framebuffer);
 

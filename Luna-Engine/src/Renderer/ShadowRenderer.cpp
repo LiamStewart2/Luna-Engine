@@ -51,6 +51,11 @@ namespace Luna
 			{
 				if(meshComponent.mesh->m_HandleState == AssetHandleState::Loaded)
 				{
+#if defined(_DEBUG)
+					// Convert std::string (UTF-8/ANSI) to std::wstring (UTF-16) for Create()
+					std::wstring meshPathW(meshComponent.mesh->m_MeshReference->m_Path.begin(), meshComponent.mesh->m_MeshReference->m_Path.end());
+					std::shared_ptr<IScopedGpuEvent> meshRenderState = IScopedGpuEvent::Create(rendererAPI->GetDevice(), meshPathW.c_str());
+#endif
 					meshComponent.mesh->m_MeshReference->BindMesh();
 
 					rendererAPI->RenderIndexed(meshComponent.mesh->m_MeshReference->GetIndexCount(), &transformIt->second, nullptr);

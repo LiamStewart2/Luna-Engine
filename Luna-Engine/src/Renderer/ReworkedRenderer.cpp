@@ -1,4 +1,5 @@
 #include "ReworkedRenderer.h"
+#include "RendererDebugging.h"
 
 namespace Luna
 {
@@ -50,6 +51,9 @@ namespace Luna
 	}
 	void ReworkedRenderer::Render(SceneManager* sceneManager, IFramebuffer* framebuffer, ObjectTransformPairing<Camera>* camera)
 	{
+#if defined(_DEBUG)
+		std::shared_ptr<IScopedGpuEvent> state = IScopedGpuEvent::Create(s_RendererAPI->GetDevice(), L"Render Pass");
+#endif
 		// BIND EVERYTHING HERE
 		framebuffer->Bind();
 
@@ -81,6 +85,12 @@ namespace Luna
 						meshComponent.material->m_AOMap->m_TextureReference->BindTexture(5);
 
 					ShadowRenderer::GetLightFramebuffer()->BindDepthBufferAsTexture(2);
+
+#if defined(_DEBUG)
+					// Convert std::string (UTF-8/ANSI) to std::wstring (UTF-16) for Create()
+					std::wstring meshPathW(meshComponent.mesh->m_MeshReference->m_Path.begin(), meshComponent.mesh->m_MeshReference->m_Path.end());
+					std::shared_ptr<IScopedGpuEvent> meshRenderState = IScopedGpuEvent::Create(s_RendererAPI->GetDevice(), meshPathW.c_str());
+#endif
 
 					s_RendererAPI->RenderIndexed(mesh->GetIndexCount(), &transformIt->second, meshComponent.material);
 

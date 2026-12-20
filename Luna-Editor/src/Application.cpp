@@ -5,6 +5,8 @@
 //#define STB_IMAGE_IMPLEMENTATION
 #include "STB/stb_image.h"
 
+#include "Renderer/RendererDebugging.h"
+
 Application::Application()
 {
 	Init();
@@ -123,36 +125,63 @@ void Application::Render()
 {
 	Luna::AssetLoader::CreateGPUObjectsFromQueue();
 
+
 	Transform cameraTransform = Transform(0, editorCamera.m_Position, glm::quat(glm::radians(editorCamera.m_Rotation)));
 	ObjectTransformPairing<Camera> cameraPair = { (Camera*)&editorCamera, &cameraTransform };
 
-	m_Framebuffer->Bind();
+	{
+#if defined(_DEBUG)
+		std::shared_ptr<Luna::IScopedGpuEvent> state = Luna::IScopedGpuEvent::Create(
+			Luna::ReworkedRenderer::GetRendererAPI()->GetDevice(), 
+			L"Editor Pass"
+		);
+#endif
 
-	float editorBackground[4] = {0.2f, 0.2f, 0.2f, 1.0f};
-	m_Framebuffer->Clear(editorBackground);
+		m_Framebuffer->Bind();
 
-	Luna::ReworkedRenderer::BeginFrame(&sceneManager, m_Framebuffer.get(), &cameraPair);
+		float editorBackground[4] = { 0.2f, 0.2f, 0.2f, 1.0f };
+		m_Framebuffer->Clear(editorBackground);
 
-	Luna::ReworkedRenderer::Render(&sceneManager, m_Framebuffer.get());
+		Luna::ReworkedRenderer::BeginFrame(&sceneManager, m_Framebuffer.get(), &cameraPair);
+
+		Luna::ReworkedRenderer::Render(&sceneManager, m_Framebuffer.get());
+
+		Luna::ReworkedRenderer::EndFrame(&sceneManager, m_Framebuffer.get());
+
+		m_Framebuffer->Unbind();
+	}
 	
-	Luna::ReworkedRenderer::EndFrame(&sceneManager, m_Framebuffer.get());
-
-	m_Framebuffer->Unbind();
-
-	m_GameFramebuffer->Bind();
-
 	float* background = glm::value_ptr(sceneManager.GetCurrentScene()->GetMainCameraComponent()->m_CameraBackgroundColor);
-	m_GameFramebuffer->Clear(background);
+	{
+#if defined(_DEBUG)
+		std::shared_ptr<Luna::IScopedGpuEvent> state = Luna::IScopedGpuEvent::Create(
+			Luna::ReworkedRenderer::GetRendererAPI()->GetDevice(),
+			L"Game Pass"
+		);
+#endif
 
-	cameraPair = { nullptr, nullptr };
-	Luna::ReworkedRenderer::BeginFrame(&sceneManager, m_GameFramebuffer.get(), &cameraPair);
+		m_GameFramebuffer->Bind();
 
-	Luna::ReworkedRenderer::Render(&sceneManager, m_GameFramebuffer.get(), &cameraPair);
+		m_GameFramebuffer->Clear(background);
 
-	Luna::ReworkedRenderer::EndFrame(&sceneManager, m_GameFramebuffer.get());
+		cameraPair = { nullptr, nullptr };
+		Luna::ReworkedRenderer::BeginFrame(&sceneManager, m_GameFramebuffer.get(), &cameraPair);
+
+		Luna::ReworkedRenderer::Render(&sceneManager, m_GameFramebuffer.get(), &cameraPair);
+
+		Luna::ReworkedRenderer::EndFrame(&sceneManager, m_GameFramebuffer.get());
+	}
 
 	m_Backbuffer->Clear(background); 
 	m_Backbuffer->Bind();
 
-	imGuiLayer.Render();
+	{
+#if defined(_DEBUG)
+		std::shared_ptr<Luna::IScopedGpuEvent> state = Luna::IScopedGpuEvent::Create(
+			Luna::ReworkedRenderer::GetRendererAPI()->GetDevice(),
+			L"ImGUI Pass"
+		);
+#endif
+		imGuiLayer.Render();
+	}
 }
