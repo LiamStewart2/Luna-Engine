@@ -34,6 +34,8 @@ namespace Luna
 
 		virtual void RenderIndexed(unsigned int count, Transform* transform, std::shared_ptr<Material> material) = 0;
 
+		virtual void* GetDevice() = 0;
+
 		static RendererAPIType GetAPI() { return s_API; }
 		static std::shared_ptr<IRendererAPI> Create();
 

@@ -8,6 +8,8 @@
 #include <d3d11_4.h>
 #include <d3dcompiler.h>
 
+#include "DX11Debug.h"
+
 namespace Luna
 {
     DX11RendererAPI::~DX11RendererAPI()
@@ -141,6 +143,11 @@ namespace Luna
         _cbData.Projection = projection;
         _cbData.View = view;
         _cbData.lightSpaceMatrix = projection * view;
+    }
+
+    void* DX11RendererAPI::GetDevice()
+    {
+        return (void*)m_RenderContext->GetImmediateContext();
     }
 
     void DX11RendererAPI::StartSkybox(SceneManager* sceneManager)

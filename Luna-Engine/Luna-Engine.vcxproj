@@ -11,6 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\Renderer\RendererDebugging.cpp" />
     <ClCompile Include="src\Renderer\ShaderGraph\ShaderGraph.cpp" />
     <ClCompile Include="src\Core\Timer.cpp" />
     <ClCompile Include="src\Physics\PhysicsSystem.cpp" />
@@ -46,6 +47,8 @@
   <ItemGroup>
     <ClInclude Include="src\Kernel\ConcurrentQueue.h" />
     <ClInclude Include="src\Core\AssetHandle.h" />
+    <ClInclude Include="src\Platform\DirectX11\DX11Debug.h" />
+    <ClInclude Include="src\Renderer\RendererDebugging.h" />
     <ClInclude Include="src\Renderer\ShaderGraph\ShaderGraph.h" />
     <ClInclude Include="src\Core\Timer.h" />
     <ClInclude Include="src\Physics\PhysicsSystem.h" />

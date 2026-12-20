@@ -1,5 +1,7 @@
 #include "ShadowRenderer.h"
 
+#include "RendererDebugging.h"
+
 namespace Luna
 {
 	std::shared_ptr<IFramebuffer> ShadowRenderer::s_LightFramebuffer = nullptr;
@@ -30,6 +32,9 @@ namespace Luna
 
 	void ShadowRenderer::ShadowPass(std::shared_ptr<IRendererAPI> rendererAPI, SceneManager* sceneManager, ObjectTransformPairing<Camera>* camera)
 	{
+#if defined(_DEBUG)
+		std::shared_ptr<IScopedGpuEvent> state = IScopedGpuEvent::Create(rendererAPI->GetDevice(), L"Shadow Pass");
+#endif
 		s_LightFramebuffer->Bind();
 
 		rendererAPI->StartShadowPass(sceneManager, camera);
