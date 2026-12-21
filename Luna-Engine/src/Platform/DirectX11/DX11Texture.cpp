@@ -1,5 +1,6 @@
 #include "DX11Texture.h"
 #include "DX11RendererContext.h"
+#include "DX11Debug.h"
 
 #include <d3d11_4.h>
 
@@ -79,6 +80,8 @@ namespace Luna
 			std::cerr << "Failed to create texture resource view" << std::endl;
 			return;
 		}
+
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_Texture, m_TextureData.path);
 	}
 
 	void DX11Texture::BindTexture(unsigned int slot) const

@@ -3,11 +3,13 @@
 #include <d3d11.h>
 
 #include "DX11RendererContext.h"
+#include "DX11Debug.h"
 
 namespace Luna
 {
-	DX11Mesh::DX11Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices)
+	DX11Mesh::DX11Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, std::string path)
 	{
+		m_Path = path;
 		SetVertexIndexData(vertices, indices);
 		BuildMesh();
 	}
@@ -39,6 +41,9 @@ namespace Luna
 		D3D11_SUBRESOURCE_DATA indexData = { m_IndexData.data() };
 
 		DX11RendererContext::GetContext()->GetDevice()->CreateBuffer(&indexBufferDescription, &indexData, &m_IndexBuffer);
+		
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_VertexBuffer, m_Path + " vertex buffer");
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_IndexBuffer, m_Path + " index buffer");
 	}
 	void DX11Mesh::BindMesh()
 	{

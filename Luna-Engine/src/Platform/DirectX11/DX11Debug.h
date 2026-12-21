@@ -5,8 +5,20 @@
 
 #include "Renderer/RendererDebugging.h"
 
+#include <string>
+
 namespace Luna
 {
+	// General debugging util function
+	class DX11Debug
+	{
+	public:
+		static void SetObjectDebugName(ID3D11DeviceChild* object, std::string name)
+		{
+			object->SetPrivateData(WKPDID_D3DDebugObjectName, (unsigned int)name.size(), name.c_str());
+		}
+	};
+
 	class DX11ScopedGpuEvent : public IScopedGpuEvent
 	{
 	public:
@@ -27,4 +39,5 @@ namespace Luna
 	private:
 		ID3DUserDefinedAnnotation* m_Annotation;
 	};
+
 }

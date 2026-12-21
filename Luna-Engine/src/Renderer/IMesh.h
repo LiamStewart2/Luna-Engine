@@ -65,7 +65,7 @@ namespace Luna
 		}
 		int GetIndexCount() {return m_IndexData.size(); }
 
-		static std::shared_ptr<IMesh> Create(const std::vector<Vertex>& vertices = {}, const std::vector<unsigned int>& indices = {});
+		static std::shared_ptr<IMesh> Create(const std::vector<Vertex>& vertices = {}, const std::vector<unsigned int>& indices = {}, std::string path = "");
 
 	protected:
 		std::vector<Vertex> m_VertexData;

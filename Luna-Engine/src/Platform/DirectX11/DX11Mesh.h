@@ -9,7 +9,7 @@ namespace Luna
 	class DX11Mesh : public IMesh
 	{
 	public:
-		DX11Mesh(const std::vector<Vertex>& vertices = {}, const std::vector<unsigned int>& indices = {});
+		DX11Mesh(const std::vector<Vertex>& vertices = {}, const std::vector<unsigned int>& indices = {}, const std::string path = "");
 		virtual ~DX11Mesh();
 
 		virtual void BuildMesh() override;

@@ -36,19 +36,22 @@ int Application::Init()
 		SCREEN_WIDTH, SCREEN_HEIGHT,
 		{Luna::FramebufferTextureFormat::RGBA8},
 		Luna::DepthTextureFormat::DEPTH24STENCIL8,
-		false
+		false,
+		"Editor Framebuffer"
 	};
 	Luna::FramebufferSpecification gameFramebufferSpec = {
 		SCREEN_WIDTH, SCREEN_HEIGHT,
 		{Luna::FramebufferTextureFormat::RGBA8},
 		Luna::DepthTextureFormat::DEPTH24STENCIL8,
-		false
+		false,
+		"Game Framebuffer"
 	};
 	Luna::FramebufferSpecification backbufferspec = {
 		SCREEN_WIDTH, SCREEN_HEIGHT,
 		{Luna::FramebufferTextureFormat::RGBA8},
 		Luna::DepthTextureFormat::DEPTH24STENCIL8,
-		true
+		true,
+		"Backbuffer Framebuffer"
 	};
 	m_Framebuffer = Luna::IFramebuffer::Create(framebufferSpec);
 	m_GameFramebuffer = Luna::IFramebuffer::Create(gameFramebufferSpec);

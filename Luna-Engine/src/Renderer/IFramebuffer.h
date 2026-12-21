@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 
 namespace Luna
 {
@@ -24,6 +25,7 @@ namespace Luna
 		std::vector<FramebufferTextureFormat> m_ColorAttachments;
 		DepthTextureFormat m_DepthAttachment;
 		bool m_SwapChainTarget = false;
+		std::string m_Name = "Frame Buffer";
 	};
 
 	class IFramebuffer

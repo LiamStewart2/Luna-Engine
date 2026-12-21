@@ -113,8 +113,7 @@ namespace Luna
 		{
 			if(mesh)
 			{
-				mesh->m_MeshHandle->m_MeshReference = IMesh::Create(mesh->m_VertexBuffer, mesh->m_IndexBuffer);
-				mesh->m_MeshHandle->m_MeshReference->m_Path = std::string(mesh->m_filepath);
+				mesh->m_MeshHandle->m_MeshReference = IMesh::Create(mesh->m_VertexBuffer, mesh->m_IndexBuffer, mesh->m_filepath);
 				mesh->m_MeshHandle->m_HandleState = AssetHandleState::Loaded;
 			}
 

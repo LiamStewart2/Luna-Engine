@@ -4,6 +4,7 @@
 #include <Windows.h>
 
 #include "DX11RendererContext.h"
+#include "DX11Debug.h"
 
 namespace Luna
 {
@@ -150,7 +151,7 @@ namespace Luna
 			{
 				const DXGI_FORMAT& colorFormat = ToDXGIFormat(m_Spec.m_ColorAttachments[i]);
 				if(colorFormat == DXGI_FORMAT_UNKNOWN) { std::cerr << "Unsupported Framebuffer Format" << std::endl; return; }
-				
+
 				
 				D3D11_TEXTURE2D_DESC textureDescription = {};
 				textureDescription.Width = m_Spec.m_Width; textureDescription.Height = m_Spec.m_Height;
@@ -172,6 +173,8 @@ namespace Luna
 
 				m_ColorSRVs[i] = srv;
 				m_ColorRTVs[i] = rtv;
+
+				DX11Debug::SetObjectDebugName(colorTexture, m_Spec.m_Name + " colour " + std::to_string(i));
 			}
 		}
 
@@ -217,6 +220,8 @@ namespace Luna
 			device->CreateSamplerState(&samplerDesc, &m_DBSamplerState);
 
 			depthTex->Release();
+
+			DX11Debug::SetObjectDebugName(depthTex, m_Spec.m_Name + " depth");
 		}
 		else
 		{
