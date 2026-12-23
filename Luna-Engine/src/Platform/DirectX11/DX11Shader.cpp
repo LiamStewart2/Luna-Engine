@@ -4,6 +4,7 @@
 #include <d3dcompiler.h>
 
 #include "DX11RendererContext.h"
+#include "DX11Debug.h"
 
 namespace Luna
 {
@@ -94,6 +95,9 @@ namespace Luna
 
 		DX11RendererContext::GetContext()->GetImmediateContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		DX11RendererContext::GetContext()->GetImmediateContext()->IASetInputLayout(m_InputLayout);
+
+		DX11Debug::SetObjectDebugName(m_VertexShader, "Vertex Shader: " + m_Path);
+		DX11Debug::SetObjectDebugName(m_PixelShader, "Pixel Shader: " + m_Path);
 	}
 
 	void DX11Shader::Bind()

@@ -84,6 +84,8 @@ namespace Luna
 		constantBufferDesc.StructureByteStride = 0;
 
         hr = m_RenderContext->GetDevice()->CreateBuffer(&constantBufferDesc, nullptr, &_constantBuffer);
+        DX11Debug::SetObjectDebugName(_constantBuffer, "Constant Buffer");
+
         //hr = m_RenderContext->GetDevice()->CreateBuffer(&constantBufferDesc, nullptr, NULL);
         if (FAILED(hr))
         {
@@ -101,6 +103,7 @@ namespace Luna
         depthStencilDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
 
         m_RenderContext->GetDevice()->CreateDepthStencilState(&depthStencilDesc, &_skyboxDepthState);
+        DX11Debug::SetObjectDebugName(_constantBuffer, "Skybox Depth Stencil");
     }
 
 

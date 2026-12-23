@@ -135,7 +135,11 @@ namespace Luna
 				ID3D11Texture2D* depthTex = nullptr;
 				device->CreateTexture2D(&depthDesc, nullptr, &depthTex);
 				device->CreateDepthStencilView(depthTex, nullptr, &m_DSV);
+
 				depthTex->Release();
+
+				DX11Debug::SetObjectDebugName(depthTex, "Depth Texture: " + m_Spec.m_Name);
+				DX11Debug::SetObjectDebugName(m_DSV, "Depth Stencil View: " + m_Spec.m_Name);
 			}
 			return;
 		}
@@ -169,12 +173,18 @@ namespace Luna
 
 				ID3D11ShaderResourceView* srv = nullptr;
 				device->CreateShaderResourceView(colorTexture, nullptr, &srv);
+
+
 				colorTexture->Release();
 
 				m_ColorSRVs[i] = srv;
 				m_ColorRTVs[i] = rtv;
 
-				DX11Debug::SetObjectDebugName(colorTexture, m_Spec.m_Name + " colour " + std::to_string(i));
+				std::string suffix = "[" + std::to_string(i) + "]: " + m_Spec.m_Name;
+
+				DX11Debug::SetObjectDebugName(colorTexture, "Framebuffer Colour Texture " + suffix);
+				DX11Debug::SetObjectDebugName(rtv,			"Framebuffer RTV " + suffix);
+				DX11Debug::SetObjectDebugName(srv,			"Framebuffer SRV " + suffix);
 			}
 		}
 
@@ -221,7 +231,10 @@ namespace Luna
 
 			depthTex->Release();
 
-			DX11Debug::SetObjectDebugName(depthTex, m_Spec.m_Name + " depth");
+			DX11Debug::SetObjectDebugName(depthTex, "Depth Texture: " + m_Spec.m_Name);
+			DX11Debug::SetObjectDebugName(m_DSV, "Depth Stencil: " + m_Spec.m_Name);
+			DX11Debug::SetObjectDebugName(m_DSRV, "Depth SRV: " + m_Spec.m_Name );
+			DX11Debug::SetObjectDebugName(m_DBSamplerState, "Depth Sampler: " + m_Spec.m_Name);
 		}
 		else
 		{

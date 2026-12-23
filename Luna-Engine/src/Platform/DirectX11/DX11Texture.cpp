@@ -81,7 +81,8 @@ namespace Luna
 			return;
 		}
 
-		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_Texture, m_TextureData.path);
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_Texture, "Texture: " + m_TextureData.path );
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_TextureView, "Texture SRV: " + m_TextureData.path);
 	}
 
 	void DX11Texture::BindTexture(unsigned int slot) const

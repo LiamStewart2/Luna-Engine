@@ -42,8 +42,8 @@ namespace Luna
 
 		DX11RendererContext::GetContext()->GetDevice()->CreateBuffer(&indexBufferDescription, &indexData, &m_IndexBuffer);
 		
-		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_VertexBuffer, m_Path + " vertex buffer");
-		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_IndexBuffer, m_Path + " index buffer");
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_VertexBuffer, "Vertex Buffer: " + m_Path );
+		DX11Debug::SetObjectDebugName((ID3D11DeviceChild*)m_IndexBuffer, "Index Buffer: " + m_Path );
 	}
 	void DX11Mesh::BindMesh()
 	{

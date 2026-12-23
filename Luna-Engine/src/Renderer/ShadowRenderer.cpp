@@ -20,6 +20,7 @@ namespace Luna
 		framebufferSpec.m_Width = 2048; framebufferSpec.m_Height = 2048;
 		framebufferSpec.m_ColorAttachments = { RGBA16F };
 		framebufferSpec.m_DepthAttachment = DEPTH24STENCIL8;
+		framebufferSpec.m_Name = "Shadow Framebuffer";
 
 		s_LightFramebuffer = IFramebuffer::Create(framebufferSpec);
 	}
