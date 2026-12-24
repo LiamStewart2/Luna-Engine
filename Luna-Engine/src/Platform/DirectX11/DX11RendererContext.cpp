@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <Windows.h>
+#include <wrl/client.h>
 #include <d3d11_4.h>
 
 #define GLFW_EXPOSE_NATIVE_WIN32
@@ -90,6 +91,14 @@ namespace Luna
 		hr = m_DxgiDevice->GetAdapter(&dxgiAdapter);
 		hr = dxgiAdapter->GetParent(__uuidof(IDXGIFactory2), reinterpret_cast<void**>(&m_DxgiFactory));
 		dxgiAdapter->Release();
+
+		// Break on graphics errors
+		Microsoft::WRL::ComPtr<ID3D11InfoQueue> queue;
+		if (SUCCEEDED(m_Device->QueryInterface(IID_PPV_ARGS(&queue))))
+		{
+			queue->SetBreakOnSeverity(D3D11_MESSAGE_SEVERITY_CORRUPTION, TRUE);
+			queue->SetBreakOnSeverity(D3D11_MESSAGE_SEVERITY_ERROR, TRUE);
+		}
 	}
 
 	void DX11RendererContext::CreateSwapChainAndFrameBuffer()

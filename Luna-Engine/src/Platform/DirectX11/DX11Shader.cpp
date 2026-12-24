@@ -57,11 +57,11 @@ namespace Luna
 		// input element creation
 		D3D11_INPUT_ELEMENT_DESC inputElementDesc[] =
 		{
-			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-			{ "TEXTURECOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-			{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-			{ "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-			{ "BITANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+			{ "POSITION",		0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,								D3D11_INPUT_PER_VERTEX_DATA,   0 },
+			{ "TEXTURECOORD",	0, DXGI_FORMAT_R32G32_FLOAT,	0, 12,	D3D11_INPUT_PER_VERTEX_DATA,   0 },
+			{ "NORMAL",			0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 20,	D3D11_INPUT_PER_VERTEX_DATA,   0 },
+			{ "TANGENT",		0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 32,	D3D11_INPUT_PER_VERTEX_DATA,   0 },
+			{ "BITANGENT",		0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 44,	D3D11_INPUT_PER_VERTEX_DATA,   0 }
 
 		};
 
@@ -98,10 +98,13 @@ namespace Luna
 
 		DX11Debug::SetObjectDebugName(m_VertexShader, "Vertex Shader: " + m_Path);
 		DX11Debug::SetObjectDebugName(m_PixelShader, "Pixel Shader: " + m_Path);
+		DX11Debug::SetObjectDebugName(m_InputLayout, "Input Layout: " + m_Path);
 	}
 
 	void DX11Shader::Bind()
 	{
+		std::cout << "BINDING SHADER: " << m_Path << std::endl;
+		DX11RendererContext::GetContext()->GetImmediateContext()->IASetInputLayout(m_InputLayout);
 		DX11RendererContext::GetContext()->GetImmediateContext()->VSSetShader(m_VertexShader, nullptr, 0);
 		DX11RendererContext::GetContext()->GetImmediateContext()->PSSetShader(m_PixelShader, nullptr, 0);
 	}

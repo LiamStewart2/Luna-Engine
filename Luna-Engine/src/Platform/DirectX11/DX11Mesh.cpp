@@ -50,6 +50,8 @@ namespace Luna
 		UINT stride = { sizeof(Vertex) };
 		UINT offset = 0;
 
+		std::cout << "BINDING MESH" << m_Path << std::endl;
+
 		DX11RendererContext::GetContext()->GetImmediateContext()->IASetVertexBuffers(0, 1, &m_VertexBuffer, &stride, &offset);
 		DX11RendererContext::GetContext()->GetImmediateContext()->IASetIndexBuffer(m_IndexBuffer, DXGI_FORMAT_R32_UINT, 0);
 	}

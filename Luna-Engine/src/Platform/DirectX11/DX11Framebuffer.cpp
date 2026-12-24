@@ -109,11 +109,11 @@ namespace Luna
 			ID3D11RenderTargetView* rtv = nullptr;
 			device->CreateRenderTargetView(backbuffer, nullptr, &rtv);
 
-			ID3D11ShaderResourceView* srv = nullptr;
-			device->CreateShaderResourceView(backbuffer, nullptr, &srv);
+			//ID3D11ShaderResourceView* srv = nullptr;
+			//device->CreateShaderResourceView(backbuffer, nullptr, &srv);
 			backbuffer->Release();
 
-			m_ColorSRVs.push_back(srv);
+			//m_ColorSRVs.push_back(srv);
 			m_ColorRTVs.push_back(rtv);
 
 			DXGI_FORMAT depthForamt = ToDXGIDepthFormat(m_Spec.m_DepthAttachment);
@@ -220,7 +220,7 @@ namespace Luna
  			device->CreateShaderResourceView(depthTex, &depthShaderViewDesc, &m_DSRV);
 
 			D3D11_SAMPLER_DESC samplerDesc = {};
-			samplerDesc.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
+			samplerDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
 			samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_CLAMP;
 			samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
 			samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;

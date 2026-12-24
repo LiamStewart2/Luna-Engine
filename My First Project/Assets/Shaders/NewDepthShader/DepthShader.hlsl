@@ -22,7 +22,7 @@ struct VS_Out
     float4 position : SV_Position;
 };
 
-VS_Out VS_main(float3 Position : POSITION, float2 TextureCoordinate : TEXTURECOORD, float3 Normal : NORMAL)
+VS_Out VS_main(float3 Position : POSITION, float2 TextureCoordinate : TEXTURECOORD, float3 Normal : NORMAL, float3 TANGENT : TANGENT, float3 Bitangent : BITANGENT)
 {
     VS_Out output = (VS_Out) 0;
     
